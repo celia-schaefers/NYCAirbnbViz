@@ -3,9 +3,99 @@
   <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>NYC Airbnb Visualization</title>
+    <title>NYC Airbnb Prices and Tourist Attractions</title>
+    <link rel="stylesheet" href="style.css">
+    <script type="module" src="https://public.tableau.com/javascripts/api/tableau.embedding.3.latest.min.js"></script>
   </head>
   <body>
-    <h1>NYC Airbnb Visualization</h1>
+    <nav>
+      <a href="#question">Question</a>
+      <a href="#data">Data</a>
+      <a href="#map">Map</a>
+      <a href="#borough-room">Borough &amp; room type</a>
+      <a href="#distance">Distance</a>
+      <a href="#nearby">Nearby attractions</a>
+      <a href="#conclusion">Conclusion</a>
+      <a href="#references">References</a>
+    </nav>
+
+    <main>
+      <header>
+        <h1>NYC Airbnb Prices and Tourist Attractions</h1>
+        <p>Celia Schaefers and Roya Muradova</p>
+      </header>
+
+      <section id="question">
+        <h2>Research question</h2>
+        <p>How do Airbnb prices vary by borough, room type, and proximity to major tourist attractions in New York City?</p>
+        <p class="todo">Why this matters and who it is for (2–3 sentences).</p>
+      </section>
+
+      <section id="data">
+        <h2>Data and methods</h2>
+        <p>We used New York City listing data from Inside Airbnb and selected points of interest from NYC Open Data's CommonPlace dataset. We converted nightly prices to numbers and removed listings with missing prices, leaving 19,406 listings.</p>
+        <p>We measured proximity in two ways: the distance from each listing to the nearest selected attraction, and the number of selected attractions within 1 km and 2 km. Distances use the Haversine formula, which gives the straight-line distance between two points on the Earth's surface.</p>
+        <p class="todo">Add: date of the Airbnb data, and how the attractions were selected and grouped.</p>
+      </section>
+
+      <section id="map">
+        <h2>Where are prices highest?</h2>
+        <p class="todo">Introduce Figure 1: what to look for.</p>
+        <figure>
+          <tableau-viz src="https://public.tableau.com/views/NYCMedianNightlyAirbnbPricebyNeighborhoodwithTouristAttractions/Sheet2" width="100%" height="700" toolbar="bottom"></tableau-viz>
+          <figcaption><strong>Figure 1.</strong> Median nightly Airbnb price by neighborhood, with tourist attractions. Filter by room type and attraction category. <a href="https://public.tableau.com/app/profile/celia.schaefers/viz/NYCMedianNightlyAirbnbPricebyNeighborhoodwithTouristAttractions/Sheet2">Open in Tableau Public</a></figcaption>
+        </figure>
+        <p class="todo">What the map shows. Lead into Figure 2: how much of this is borough and room type?</p>
+      </section>
+
+      <section id="borough-room">
+        <h2>How do borough and room type affect price?</h2>
+        <p class="todo">Introduce Figure 2, and explain how to read a boxplot.</p>
+        <figure>
+          <!-- Replace this div with a <tableau-viz> tag like Figure 1 -->
+          <div class="figure-placeholder">Boxplot goes here</div>
+          <figcaption><strong>Figure 2.</strong> Nightly Airbnb price by borough and room type.</figcaption>
+        </figure>
+        <p>For entire homes and apartments, the median nightly price was $254.54 in Manhattan, $195.53 in Brooklyn, and $161.00 in Queens (Figure 2).</p>
+        <p class="todo">Add the Bronx, Staten Island, and other room types. Lead into Figure 3: within the same borough and room type, does being closer cost more?</p>
+      </section>
+
+      <section id="distance">
+        <h2>Do listings closer to an attraction cost more?</h2>
+        <p class="todo">Introduce Figure 3, and explain the log price scale.</p>
+        <figure>
+          <tableau-viz src="https://public.tableau.com/views/Pricevs_distance/Pricevs_Distance" width="100%" height="700" toolbar="bottom"></tableau-viz>
+          <figcaption><strong>Figure 3.</strong> Nightly price (log scale) by distance to the nearest selected attraction. Filter by room type and borough. <a href="https://public.tableau.com/app/profile/roya.muradova/viz/Pricevs_distance/Pricevs_Distance">Open in Tableau Public</a></figcaption>
+        </figure>
+        <p class="todo">What the scatterplot shows, comparing the same room type within the same borough. Lead into Figure 4: does the number of nearby attractions matter more than the closest one?</p>
+      </section>
+
+      <section id="nearby">
+        <h2>Do listings near more attractions cost more?</h2>
+        <p class="todo">Introduce Figure 4, and explain why we used 2 km.</p>
+        <figure>
+          <!-- Replace this div with a <tableau-viz> tag like Figure 1 -->
+          <div class="figure-placeholder">Bar chart goes here</div>
+          <figcaption><strong>Figure 4.</strong> Nightly Airbnb price by number of selected attractions within 2 km.</figcaption>
+        </figure>
+        <p class="todo">What the bar chart shows, and whether it agrees with Figure 3.</p>
+      </section>
+
+      <section id="conclusion">
+        <h2>Conclusion</h2>
+        <p class="todo">Answer the research question using Figures 1-4 together: borough, room type, then proximity.</p>
+        <p class="todo">Limitations: for example, listed price is not booked price, and other factors also affect price.</p>
+      </section>
+
+      <section id="references">
+        <h2>References</h2>
+        <ul>
+          <li>Inside Airbnb. <em>Get the Data</em>. <a href="https://insideairbnb.com/get-the-data/">insideairbnb.com/get-the-data</a>. Listing prices, room types, and locations (Figures 1-4).</li>
+          <li>NYC Open Data. <em>CommonPlace</em>. <a href="https://data.cityofnewyork.us/City-Government/CommonPlace/t95h-5fsr/about_data">data.cityofnewyork.us</a>. Tourist attractions (Figures 1, 3, and 4).</li>
+          <li>City of New York. <em>Points of Interest Metadata</em>. <a href="https://github.com/CityOfNewYork/nyc-geo-metadata/blob/main/Metadata/Metadata_PointsOfInterest.md">github.com/CityOfNewYork/nyc-geo-metadata</a>. Attraction category definitions.</li>
+        </ul>
+        <p class="todo">Add: access dates, the neighborhood boundaries source, and any external code.</p>
+      </section>
+    </main>
   </body>
 </html>
