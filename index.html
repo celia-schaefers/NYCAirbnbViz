@@ -49,16 +49,77 @@
       </section>
 
       <section id="borough-room">
-        <h2>How do borough and room type affect price?</h2>
-        <p class="todo">Introduce Figure 2, and explain how to read a boxplot.</p>
+        <h2>How do Airbnb prices vary by borough and room type?</h2>
+      
+        <p>
+          While the map shows how Airbnb prices vary across New York City,
+          we wanted to explore whether these differences are also related
+          to the type of accommodation. For example, would renting an
+          entire apartment in Brooklyn be more affordable than renting
+          one in Manhattan?
+        </p>
+      
+        <p>
+          To answer this question, we created a boxplot comparing nightly
+          listing prices across the five boroughs and four room types:
+          entire homes or apartments, private rooms, shared rooms, and
+          hotel rooms. The line inside each box represents the median
+          nightly price, while the box represents the middle 50% of
+          listing prices. We used a logarithmic scale to make differences
+          easier to see despite the presence of unusually expensive
+          listings.
+        </p>
+      
         <figure>
-          <!-- Replace this div with a <tableau-viz> tag like Figure 1 -->
-          <div class="figure-placeholder">Boxplot goes here</div>
-          <figcaption><strong>Figure 2.</strong> Nightly Airbnb price by borough and room type.</figcaption>
+          <img src="NYC_Airbnb_Boxplot.png"
+               alt="Boxplot comparing nightly Airbnb prices across
+               five New York City boroughs and different room types."
+               style="width:100%; max-width:950px; height:auto;
+               display:block; margin:auto;">
+      
+          <figcaption>
+            <strong>Figure 2.</strong> Distribution of nightly Airbnb
+            listing prices by borough and room type. Prices are displayed
+            in USD on a logarithmic scale.
+          </figcaption>
         </figure>
-        <p>For entire homes and apartments, the median nightly price was $254.54 in Manhattan, $195.53 in Brooklyn, and $161.00 in Queens (Figure 2).</p>
-        <p class="todo">Add the Bronx, Staten Island, and other room types. Lead into Figure 3: within the same borough and room type, does being closer cost more?</p>
+      
+        <p>
+          One of the most noticeable patterns in Figure 2 is the
+          difference in nightly prices across boroughs. For entire
+          homes and apartments, Manhattan had the highest median
+          nightly price at $254.54, followed by Brooklyn at $195.53,
+          Queens at $161.00, the Bronx at $135.73, and Staten Island
+          at $118.27.
+        </p>
+      
+        <p>
+          This means that the median nightly price of an entire home
+          or apartment in Manhattan was more than twice that of
+          Staten Island. Even within the same borough, prices varied
+          depending on the type of accommodation. Private rooms
+          generally had lower median prices than entire homes and
+          apartments, making them a potentially more affordable
+          option for travelers.
+        </p>
+      
+        <p>
+          Another interesting observation is that the price
+          distributions overlap across boroughs. Although Manhattan
+          generally has higher prices, some listings in Manhattan
+          are less expensive than certain listings in Brooklyn or
+          Queens. This suggests that borough alone does not fully
+          explain differences in Airbnb pricing.
+        </p>
+      
+        <p>
+          These findings led us to our next question: when comparing
+          the same type of accommodation within the same borough,
+          do listings closer to tourist attractions cost more?
+        </p>
       </section>
+
+        
 
       <section id="distance">
         <h2>Do listings closer to an attraction cost more?</h2>
