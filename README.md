@@ -5,7 +5,7 @@ Celia Schaefers and Roya Muradova
 
 https://celia-schaefers.github.io/NYCAirbnbViz/
 
-To run the code from the `project_files` folder:
+To run the code from the project_files folder:
 
 ```
 pip install pandas numpy
