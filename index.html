@@ -3,297 +3,192 @@
   <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>NYC Airbnb Prices and Tourist Attractions</title>
+    <title>Where Should You Stay in New York City?</title>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Limelight&family=Overpass:wght@400;700&display=swap">
     <link rel="stylesheet" href="style.css">
     <script type="module" src="https://public.tableau.com/javascripts/api/tableau.embedding.3.latest.min.js"></script>
   </head>
   <body>
     <nav>
-      <a href="#question">Question:</a>
-      <a href="#data">Data</a>
       <a href="#map">Map</a>
-      <a href="#borough-room">Borough &amp; room type</a>
+      <a href="#borough-room">Borough &amp; Room Type</a>
+      <a href="#nearby">Nearby Attractions</a>
+      <a href="#minimum-stay">Minimum Stay</a>
       <a href="#distance">Distance</a>
-      <a href="#nearby">Nearby attractions</a>
       <a href="#conclusion">Conclusion</a>
-      <a href="#references">References</a>
+      <a href="#data">Data</a>
     </nav>
 
-    <main>
-      <header>
-        <h1>NYC Airbnb Prices and Tourist Attractions</h1>
-        <p>Celia Schaefers and Roya Muradova</p>
-      </header>
+    <h1>Where Should You Stay in New York City?</h1>
+    <p class="intro">Finding an affordable place to stay in New York City can be difficult. Our goal is to help travelers understand whether choosing a different borough, room type, or location could help them save money during their trip.</p>
+    <p class="intro">Celia Schaefers and Roya Muradova</p>
 
-      <section id="question">
-        <h2>Research Question</h2>
-      
-        <p>
-          How do Airbnb prices vary by borough, room type,
-          and proximity to major tourist attractions in
-          New York City?
-        </p>
-      
-        <p>
-          Finding an affordable place to stay in New York City
-          can be difficult. Our goal is to help travelers understand
-          whether choosing a different borough, room type, or
-          location could help them save money during their trip.
-        </p>
-      </section>
+    <hr>
 
-      <section id="data">
-        <h2>Data and methods</h2>
-        <p>We used New York City listing data from Inside Airbnb and selected points of interest from NYC Open Data's CommonPlace dataset. We converted nightly prices to numbers and removed listings with missing prices, leaving 19,406 listings.</p>
-        <p>We measured proximity in two ways: the distance from each listing to the nearest selected attraction, and the number of selected attractions within 1 km and 2 km. Distances use the Haversine formula, which gives the straight-line distance between two points on the Earth's surface.</p>
-        <p class="todo">Add: date of the Airbnb data, and how the attractions were selected and grouped.</p>
-      </section>
+    <p class="text"><strong>Research question:</strong> How do Airbnb prices vary by borough, room type, and proximity to major tourist attractions in New York City?</p>
 
-      <section id="map">
-        <h2>Where are prices highest?</h2>
-        <p class="todo">Introduce Figure 1: what to look for.</p>
+    <h2 id="map">Where Are Prices Highest?</h2>
+    <p class="intro">We started with a map to see where Airbnb prices are highest and where the attractions are. We used the median, which is the middle price, because a few very expensive listings would raise the average.</p>
+    <div class="row">
+      <div class="chart">
         <figure>
-          <tableau-viz src="https://public.tableau.com/views/NYCMedianNightlyAirbnbPricebyNeighborhoodwithTouristAttractions/Sheet2" width="100%" height="700" toolbar="bottom"></tableau-viz>
-          <figcaption><strong>Figure 1.</strong> Median nightly Airbnb price by neighborhood, with tourist attractions. Filter by room type and attraction category. <a href="https://public.tableau.com/app/profile/celia.schaefers/viz/NYCMedianNightlyAirbnbPricebyNeighborhoodwithTouristAttractions/Sheet2">Open in Tableau Public</a></figcaption>
+          <tableau-viz src="https://public.tableau.com/views/NYCMedianNightlyAirbnbPricebyNeighborhoodwithTouristAttractions/Sheet2" class="map" width="100%" height="800" toolbar="bottom"></tableau-viz>
+          <figcaption><strong>Figure 1.</strong> Median nightly Airbnb price by neighborhood, with tourist attractions. Only entire homes and private rooms are included because there are few shared and hotel rooms in most neighborhoods. Data from Inside Airbnb and NYC Open Data. <a href="https://public.tableau.com/app/profile/celia.schaefers/viz/NYCMedianNightlyAirbnbPricebyNeighborhoodwithTouristAttractions/Sheet2">Open in Tableau Public</a></figcaption>
         </figure>
-        <p class="todo">What the map shows. Lead into Figure 2: how much of this is borough and room type?</p>
-      </section>
-
-      <section id="borough-room">
-        <h2>Airbnb Prices by Borough and Room Type</h2>
-      
-        <p>
-          After looking at the map, we wanted to compare Airbnb
-          prices across the five boroughs of New York City.
-          We also wanted to see if choosing a different room type
-          could help visitors save money during their stay.
-        </p>
-      
-        <p>
-          We used a boxplot to compare nightly prices for entire
-          homes or apartments, private rooms, shared rooms, and
-          hotel rooms. We chose this graph because it allows us
-          to see both the median price and the range of prices
-          for each group. Each box shows the middle 50% of prices,
-          and the line inside the box shows the median.
-        </p>
-      
-        <p>
-          Since some Airbnb listings were much more expensive
-          than others, we used a logarithmic scale to make the
-          price differences easier to see.
-        </p>
-      
-        <figure>
-          <img src="NYC_Airbnb_Boxplot.png?v=2"
-               alt="Boxplot comparing nightly Airbnb prices across
-               five New York City boroughs and different room types."
-               style="width:100%; max-width:950px; height:auto;
-               display:block; margin:auto;">
-      
-          <figcaption>
-            <strong>Figure 2.</strong> Nightly Airbnb prices by
-            borough and room type in New York City. Prices are
-            shown in USD on a logarithmic scale.
-          </figcaption>
-        </figure>
-      
-        <p>
-          Figure 2 shows that Manhattan had the highest median
-          nightly price for an entire home or apartment at $254.54,
-          followed by Brooklyn at $195.53, Queens at $161.00,
-          the Bronx at $135.73, and Staten Island at $118.27.
-        </p>
-      
-        <p>
-          The median nightly price in Manhattan was more than
-          twice the price in Staten Island for the same room type.
-          The difference between Manhattan and Brooklyn was
-          about $59 per night. For someone visiting New York City
-          for five nights, this would be a difference of about
-          $295 based on the median prices.
-        </p>
-      
-        <p>
-          We also noticed that private rooms were generally
-          cheaper than entire homes or apartments. However,
-          some private rooms were more expensive than entire
-          apartments in the same borough. There were also
-          affordable listings in Manhattan and expensive listings
-          in other boroughs.
-        </p>
-      
-        <p>
-          This means that visitors may be able to find a more
-          affordable place to stay by comparing different room
-          types, even if they prefer to stay in a more expensive
-          borough.
-        </p>
-      
-        <p>
-          One limitation of this comparison is that some boroughs
-          and room types have more listings than others. We also
-          did not consider the size of each property, the number
-          of bedrooms, or the amenities included in the price.
-          These differences may also affect nightly prices.
-        </p>
-      
-        <p>
-          After comparing boroughs and room types, we wanted to
-          see if the distance to the nearest tourist attraction
-          was also related to Airbnb prices. We explore this
-          question in Figure 3.
-        </p>
-      </section>
-        
-
-      <section id="distance">
-        <h2>Airbnb Prices and Distance to Tourist Attractions</h2>
-      
-        <p>
-          When planning a trip to New York City, many people prefer
-          to stay close to the places they want to visit. We wanted
-          to see if Airbnb listings closer to tourist attractions
-          were more expensive than those farther away.
-        </p>
-      
-        <p>
-          We used a scatterplot to compare nightly Airbnb prices
-          with the distance to the nearest selected tourist
-          attraction. Each dot represents one Airbnb listing.
-          The horizontal axis shows the distance in kilometers,
-          and the vertical axis shows the nightly price in US dollars.
-        </p>
-      
-        <p>
-          Similar to Figure 2, we used a logarithmic scale because
-          some listings cost several thousand dollars per night.
-          With a regular scale, it was difficult to see the price
-          differences between less expensive listings.
-        </p>
-      
-        <p>
-          <strong>Explore the graph:</strong>
-          Use the filters to select a borough and room type.
-          You can compare different boroughs by keeping the same
-          room type selected. Hover over each dot to see the
-          listing ID, nightly price, and distance to the nearest
-          selected attraction.
-        </p>
-      
-        <figure>
-          <tableau-viz
-            src="https://public.tableau.com/views/Pricevs_distance/Pricevs_Distance"
-            width="100%"
-            height="700"
-            toolbar="bottom">
-          </tableau-viz>
-      
-          <figcaption>
-            <strong>Figure 3.</strong> Nightly Airbnb prices by
-            distance to the nearest selected tourist attraction.
-            Prices are shown in USD on a logarithmic scale.
-            <a href="https://public.tableau.com/views/Pricevs_distance/Pricevs_Distance"
-               target="_blank" rel="noopener">
-              Open in Tableau Public
-            </a>
-          </figcaption>
-        </figure>
-      
-        <p>
-          At first, we expected Airbnb listings closer to tourist
-          attractions to be more expensive. However, the results
-          in Figure 3 did not show a clear pattern.
-        </p>
-      
-        <p>
-          For example, we selected Queens and entire homes or
-          apartments to compare the same type of accommodation
-          within one borough. There were 1,187 listings in this
-          group. Many of them were less than one kilometer away
-          from a selected attraction, but their prices varied
-          considerably. Some listings close to attractions cost
-          less than $100 per night, while others cost more
-          than $1,000.
-        </p>
-      
-        <p>
-          We also compared median nightly prices at different
-          distances. Listings within 0.25 km of an attraction
-          had a median price of $161.91 per night. Listings more
-          than 0.25 km and up to 0.50 km away had a median price
-          of approximately $162.41. For listings more than 0.50 km
-          and up to 1 km away, the median price was $155.63.
-        </p>
-      
-        <p>
-          The difference between the highest and lowest median
-          prices in these three groups was less than $7 per night.
-          This suggests that staying closer to a selected attraction
-          did not necessarily mean paying more for an entire home
-          or apartment in Queens.
-        </p>
-      
-        <p>
-          In Figure 2, we saw that the difference in median nightly
-          prices between Manhattan and Brooklyn was about $59
-          for entire homes and apartments. In Figure 3, the price
-          differences between the three distance groups in Queens
-          were much smaller. For visitors who want to save money,
-          it may be worth comparing different boroughs and room
-          types before deciding to stay farther away from an
-          attraction.
-        </p>
-      
-        <p>
-          One limitation of this analysis is that we measured
-          straight-line distance rather than actual walking
-          distance or travel time. Two apartments could be the
-          same distance from an attraction but have different
-          access to public transportation. We also did not
-          consider apartment size, amenities, or the popularity
-          of each attraction. These factors may help explain why
-          listings at similar distances have different prices.
-          The results for Queens may also differ from those
-          in other boroughs.
-        </p>
-      
-        <p>
-          So far, we have only considered the distance to the
-          nearest attraction. In Figure 4, we explore whether
-          Airbnb prices vary depending on the number of tourist
-          attractions within 2 km of a listing.
-        </p>
-      </section>
-        
-    
-
-      <section id="nearby">
-        <h2>Do listings near more attractions cost more?</h2>
-        <p class="todo">Introduce Figure 4, and explain why we used 2 km.</p>
-        <figure>
-          <!-- Replace this div with a <tableau-viz> tag like Figure 1 -->
-          <div class="figure-placeholder">Bar chart goes here</div>
-          <figcaption><strong>Figure 4.</strong> Nightly Airbnb price by number of selected attractions within 2 km.</figcaption>
-        </figure>
-        <p class="todo">What the bar chart shows, and whether it agrees with Figure 3.</p>
-      </section>
-
-      <section id="conclusion">
-        <h2>Conclusion</h2>
-        <p class="todo">Answer the research question using Figures 1-4 together: borough, room type, then proximity.</p>
-        <p class="todo">Limitations: for example, listed price is not booked price, and other factors also affect price.</p>
-      </section>
-
-      <section id="references">
-        <h2>References</h2>
+      </div>
+      <div class="directions">
+        <h3>How To Use This Map:</h3>
         <ul>
-          <li>Inside Airbnb. <em>Get the Data</em>. <a href="https://insideairbnb.com/get-the-data/">insideairbnb.com/get-the-data</a>. Listing prices, room types, and locations (Figures 1-4).</li>
-          <li>NYC Open Data. <em>CommonPlace</em>. <a href="https://data.cityofnewyork.us/City-Government/CommonPlace/t95h-5fsr/about_data">data.cityofnewyork.us</a>. Tourist attractions (Figures 1, 3, and 4).</li>
-          <li>City of New York. <em>Points of Interest Metadata</em>. <a href="https://github.com/CityOfNewYork/nyc-geo-metadata/blob/main/Metadata/Metadata_PointsOfInterest.md">github.com/CityOfNewYork/nyc-geo-metadata</a>. Attraction category definitions.</li>
+          <li>Darker neighborhoods have a higher median nightly price</li>
+          <li>Use the filter to change the room type</li>
+          <li>Choose an option under Show Attractions to add dots for the attractions, colored by type</li>
+          <li>Hover over a neighborhood to see more information</li>
         </ul>
-        <p class="todo">Add: access dates, the neighborhood boundaries source, and any external code.</p>
-      </section>
-    </main>
+      </div>
+    </div>
+    <div class="text">
+      <p>Figure 1 shows that the highest prices for entire homes are mostly in Manhattan below Central Park. Among neighborhoods with at least 20 entire homes, Tribeca had the highest median ($609.98), followed by the Theater District ($576.62) and the Financial District ($560.96). The lowest were Gravesend in Brooklyn ($114.00) and Ozone Park in Queens ($115.48). Prices also vary within Manhattan. The median in Inwood was only $121.97.</p>
+      <p>Some neighborhoods have very few listings, so their colors can be misleading. For example, Country Club in the Bronx looks expensive, but it only has one entire home.</p>
+      <p>Manhattan has the most cultural sites, while parks are spread across all five boroughs. However, the map does not tell us whether listings closer to attractions cost more. Boroughs also have different kinds of listings, so we compared prices by borough and room type first.</p>
+    </div>
+
+    <h2 id="borough-room">Airbnb Prices by Borough and Room Type</h2>
+    <p class="intro">After looking at the map, we wanted to compare Airbnb prices across the five boroughs of New York City. We also wanted to see if choosing a different room type could help visitors save money during their stay.</p>
+    <p class="text">We used a boxplot to compare nightly prices for entire homes or apartments, private rooms, shared rooms, and hotel rooms. We chose this graph because it allows us to see both the median price and the range of prices for each group.</p>
+    <div class="row">
+      <div class="chart">
+        <figure>
+          <img class="boxplot" src="NYC_Airbnb_Boxplot.png" alt="Boxplot comparing nightly Airbnb prices across five New York City boroughs and different room types.">
+          <figcaption><strong>Figure 2.</strong> Nightly Airbnb prices by borough and room type in New York City. Prices are shown in USD on a logarithmic scale. Data from Inside Airbnb.</figcaption>
+        </figure>
+      </div>
+      <div class="directions">
+        <h3>How To Read This Chart:</h3>
+        <ul>
+          <li>Each box shows the middle 50% of prices</li>
+          <li>The median is where the two shades of the box meet</li>
+          <li>Since some Airbnb listings were much more expensive than others, we used a logarithmic scale to make the price differences easier to see. Prices increase by multiplying, so the space from $100 to $200 is the same as from $1,000 to $2,000</li>
+        </ul>
+      </div>
+    </div>
+    <div class="text">
+      <p>Figure 2 shows that Manhattan had the highest median nightly price for an entire home or apartment at $254.54, followed by Brooklyn at $195.53, Queens at $161.00, the Bronx at $135.73, and Staten Island at $118.27. The median nightly price in Manhattan was more than twice the price in Staten Island for the same room type. The difference between Manhattan and Brooklyn was about $59 per night.</p>
+      <p>We also noticed that private rooms were generally cheaper than entire homes or apartments. However, some private rooms were more expensive than entire apartments in the same borough. In Manhattan, the median private room was $256.00, but 1,231 of the 2,897 private rooms were in hotels. Without those, the median was $103.90.</p>
+      <p>There were also affordable listings in Manhattan and expensive listings in other boroughs. This means that visitors may be able to find a more affordable place to stay by comparing different room types, even if they prefer to stay in a more expensive borough.</p>
+      <p>After comparing boroughs and room types, we wanted to see if being near tourist attractions was also related to Airbnb prices. To make the comparison fairer, the next two figures use only entire homes and apartments.</p>
+    </div>
+
+    <h2 id="nearby">Do Listings Near More Attractions Cost More?</h2>
+    <p class="intro">We counted attractions within 2 km of each listing, which is about a 25-minute walk, and compared the median price in each neighborhood.</p>
+    <div class="row">
+      <div class="chart">
+        <figure>
+          <tableau-viz src="https://public.tableau.com/views/NYCVis/NYCAirbnbPricesbyNumberofNearbyAttractions" width="100%" height="700" toolbar="bottom"></tableau-viz>
+          <figcaption><strong>Figure 3.</strong> Median nightly price of entire homes and median number of attractions within 2 km, by neighborhood. Only neighborhoods with at least 10 entire homes are shown. Data from Inside Airbnb and NYC Open Data. <a href="https://public.tableau.com/app/profile/celia.schaefers/viz/NYCVis/NYCAirbnbPricesbyNumberofNearbyAttractions">Open in Tableau Public</a></figcaption>
+        </figure>
+      </div>
+      <div class="directions">
+        <h3>How To Use This Chart:</h3>
+        <ul>
+          <li>Each bubble is a neighborhood, and larger bubbles have more entire homes</li>
+          <li>Neighborhoods farther right have more attractions nearby</li>
+          <li>Bubbles near the bottom right have lower prices and many attractions</li>
+          <li>Hover over a bubble to see more information</li>
+          <li>Click a borough in the legend to highlight it</li>
+        </ul>
+      </div>
+    </div>
+    <div class="text">
+      <p>In Figure 3, neighborhoods with more attractions nearby usually had higher prices. However, every entire home with 200 or more attractions nearby is in Manhattan, which is already the most expensive borough. To make the comparison fairer, we also looked at listings within each borough. In Manhattan, the median rose from $197.92 with 50 to 99 attractions nearby to $320.42 with 200 or more. In Brooklyn, it rose from $162.34 with fewer than 25 attractions to $216.84 with 50 to 99. In Queens, it barely changed, from $159.57 with fewer than 25 attractions to $161.63 with 25 to 49.</p>
+      <p>Some areas with many attractions were still cheaper than others. The median was $232.24 in Hell's Kitchen, compared with $576.62 in the Theater District next to it. The Upper West Side ($218.03) was also much cheaper than Tribeca ($609.98), even though it has more attractions nearby.</p>
+      <p>This does not mean that attractions cause higher prices. Areas like Midtown also have offices, restaurants, and subway stations that may raise prices.</p>
+    </div>
+
+    <h2 id="minimum-stay">Do Short Stays Cost More?</h2>
+    <p class="intro">Many listings cannot be booked for a short trip, so we compared homes that accept stays under 30 nights with homes that do not.</p>
+    <div class="row">
+      <div class="chart">
+        <figure>
+          <tableau-viz src="https://public.tableau.com/views/NYCVis/NYCAirbnbPricesofEntireHomesbyMinimumStay" width="100%" height="330" toolbar="bottom"></tableau-viz>
+          <figcaption><strong>Figure 4.</strong> Median nightly price of entire homes by minimum stay. Staten Island is not shown because only 5 of its homes accept stays under 30 nights. Data from Inside Airbnb. <a href="https://public.tableau.com/app/profile/celia.schaefers/viz/NYCVis/NYCAirbnbPricesofEntireHomesbyMinimumStay">Open in Tableau Public</a></figcaption>
+        </figure>
+      </div>
+      <div class="directions">
+        <h3>How To Read This Chart:</h3>
+        <ul>
+          <li>Light blue dots are homes that accept stays under 30 nights</li>
+          <li>Dark blue dots are homes that require at least 30 nights</li>
+          <li>A longer line means a bigger price difference</li>
+          <li>Hover over a dot to see the number of homes</li>
+        </ul>
+      </div>
+    </div>
+    <div class="text">
+      <p>Only 14% of entire homes accept stays under 30 nights, and Figure 4 shows that they cost about twice as much. In Manhattan, the median was $510.50, compared with $230.51 for homes that require at least 30 nights. Brooklyn ($376.00) and Queens ($310.00) were still cheaper than Manhattan for short stays. For someone visiting New York City for five nights, an entire home in Manhattan would cost about $670 more than one in Brooklyn based on the median prices.</p>
+      <p>This also changes which neighborhoods look affordable. For stays under 30 nights, the median was $720.00 in Hell's Kitchen and $791.93 in the Theater District, a much smaller difference than in Figure 3. These medians are less certain because they come from only 51 and 19 homes.</p>
+    </div>
+
+    <h2 id="distance">Airbnb Prices and Distance to Tourist Attractions</h2>
+    <p class="intro">When planning a trip to New York City, many people prefer to stay close to the places they want to visit. We wanted to see if Airbnb listings closer to tourist attractions were more expensive than those farther away.</p>
+    <p class="text">We used a scatterplot to compare nightly Airbnb prices with the distance to the nearest selected tourist attraction. The horizontal axis shows the distance in kilometers, and the vertical axis shows the nightly price in US dollars. Similar to Figure 2, we used a logarithmic scale because some listings cost several thousand dollars per night. With a regular scale, it was difficult to see the price differences between less expensive listings.</p>
+    <div class="row">
+      <div class="chart">
+        <figure>
+          <tableau-viz src="https://public.tableau.com/views/Pricevs_distance/Pricevs_Distance" width="100%" height="700" toolbar="bottom"></tableau-viz>
+          <figcaption><strong>Figure 5.</strong> Nightly Airbnb prices by distance to the nearest selected tourist attraction. Prices are shown in USD on a logarithmic scale. Data from Inside Airbnb and NYC Open Data. <a href="https://public.tableau.com/views/Pricevs_distance/Pricevs_Distance">Open in Tableau Public</a></figcaption>
+        </figure>
+      </div>
+      <div class="directions">
+        <h3>Explore The Graph:</h3>
+        <ul>
+          <li>Each dot represents one Airbnb listing</li>
+          <li>Use the filters to select a borough and room type</li>
+          <li>You can compare different boroughs by keeping the same room type selected</li>
+          <li>Hover over each dot to see the listing ID, nightly price, and distance to the nearest selected attraction</li>
+        </ul>
+      </div>
+    </div>
+    <div class="text">
+      <p>At first, we expected Airbnb listings closer to tourist attractions to be more expensive. However, the results in Figure 5 did not show a clear pattern.</p>
+      <p>For example, we selected Queens and entire homes or apartments to compare the same type of accommodation within one borough. There were 1,187 listings in this group. Many of them were less than one kilometer away from a selected attraction, but their prices varied considerably. Some listings close to attractions cost less than $100 per night, while others cost more than $1,000.</p>
+      <p>We also compared median nightly prices at different distances. Listings within 0.25 km of an attraction had a median price of $161.91 per night, and listings more than 0.50 km and up to 1 km away had a median price of $155.63. This suggests that staying closer to a selected attraction did not necessarily mean paying more for an entire home or apartment in Queens. The difference was larger in Brooklyn, where the median was $206.50 within 0.25 km and $163.33 between 0.50 km and 1 km.</p>
+      <p>About 99% of the listings are within 1 km of a selected attraction, so a listing in Midtown can look the same as one near a small neighborhood park. Counting the attractions nearby, as in Figure 3, gives a better picture of the area.</p>
+    </div>
+
+    <h2 id="conclusion">Conclusion</h2>
+    <div class="text">
+      <p>Manhattan was the most expensive borough, with a median of $254.54 for an entire home. Staten Island was the cheapest, at $118.27 (Figure 2). Prices also varied a lot between neighborhoods in the same borough (Figure 1).</p>
+      <p>Private rooms usually cost less than entire homes. In Brooklyn, the median was $101.01 for a private room and $195.53 for an entire home. In Manhattan, the two were almost the same, at $256.00 and $254.54, partly because many of the private rooms are in hotels (Figure 2).</p>
+      <p>In Queens, the distance to the nearest attraction did not have a clear relationship with price (Figure 5). The number of attractions nearby was more strongly related to price, especially in Manhattan and Brooklyn (Figure 3).</p>
+      <p>Travelers who want to save money should compare boroughs and room types first. For a short trip, they should also check the minimum stay, since most entire homes require at least 30 nights and the ones that do not cost about twice as much (Figure 4). For stays of 30 nights or more, Hell's Kitchen and the Upper West Side are near many attractions but cost much less than the Theater District or Tribeca. In Queens, staying farther from an attraction may not save much money.</p>
+    </div>
+
+    <h2 id="data">Data and Methods</h2>
+    <div class="text">
+      <p>We used New York City listing data from Inside Airbnb and selected points of interest from NYC Open Data's CommonPlace dataset. We converted nightly prices to numbers and removed listings with missing prices, leaving 19,406 listings. The Airbnb data was collected on September 14 and 15, 2026. The original file had 29,918 listings, and 10,512 of them had no price.</p>
+      <p>We measured proximity in two ways: the distance from each listing to the nearest selected attraction, and the number of selected attractions within 2 km. Distances use the Haversine formula, which gives the straight-line distance between two points on the Earth's surface.</p>
+      <p>We used the categories in CommonPlace to choose places that tourists might visit. This gave us 2,248 attractions in four groups:</p>
+      <ul>
+        <li>Parks &amp; recreation (1,460): parks, beaches, zoos, botanical gardens, and amusement parks</li>
+        <li>Cultural sites (585): museums, theaters and concert halls, libraries, cultural centers, and other cultural sites</li>
+        <li>Landmarks (172): official landmarks and points of interest</li>
+        <li>Islands (31)</li>
+      </ul>
+      <p>These groups include small neighborhood parks and libraries, so being close to an attraction does not always mean being close to a major one.</p>
+      <p>Our results have some limitations. The prices are what hosts listed, which may be different from what guests paid. They were also collected over two days, so they do not show seasonal changes. We removed about 35% of the original listings because they had no price, and those listings may be different from the ones we kept. Most of our figures combine short and long minimum stays, so a short trip may cost more than the medians shown. We measured straight-line distance rather than actual walking distance or travel time. We also did not account for size, amenities, or access to public transportation, which may affect prices.</p>
+    </div>
+
+    <h2 id="references">References</h2>
+    <div class="text">
+      <ul>
+        <li>Inside Airbnb. <em>Get the Data</em>. <a href="https://insideairbnb.com/get-the-data/">insideairbnb.com/get-the-data</a>. Listing prices, room types, and locations (Figures 1-5). Data collected September 14-15, 2026; accessed November 18, 2026.</li>
+        <li>NYC Open Data. <em>CommonPlace</em>. <a href="https://data.cityofnewyork.us/City-Government/CommonPlace/t95h-5fsr/about_data">data.cityofnewyork.us</a>. Tourist attractions (Figures 1, 3, and 5). Accessed November 18, 2026.</li>
+        <li>Inside Airbnb. <em>neighbourhoods.geojson</em>, New York City. <a href="https://insideairbnb.com/get-the-data/">insideairbnb.com/get-the-data</a>. Neighborhood boundaries (Figure 1). Accessed November 26, 2026.</li>
+        <li>City of New York. <em>Points of Interest Metadata</em>. <a href="https://github.com/CityOfNewYork/nyc-geo-metadata/blob/main/Metadata/Metadata_PointsOfInterest.md">github.com/CityOfNewYork/nyc-geo-metadata</a>. Attraction category definitions.</li>
+        <li>Tableau. <em>Tableau Embedding API v3</em>. <a href="https://help.tableau.com/current/api/embedding_api/en-us/index.html">help.tableau.com</a>. Used to embed the interactive figures.</li>
+        <li>Maynard, Courtney. <em>I Want To Hike That Trail!</em> <a href="https://courtney-maynard.github.io/DataVisNationalParksFinalProject/">courtney-maynard.github.io/DataVisNationalParksFinalProject</a>. Style reference for the website layout.</li>
+        <li>Google Fonts. <em>Limelight</em> and <em>Overpass</em>. <a href="https://fonts.google.com/">fonts.google.com</a>.</li>
+      </ul>
+    </div>
   </body>
 </html>
