@@ -90,8 +90,6 @@ figure {
   background-color: white;
 }
 
-figure img { display: block; width: 100%; margin: auto; }
-figure img.boxplot { max-width: 620px; }
 .map { display: block; max-width: 900px; margin: auto; }
 figcaption { margin-top: 10px; font-size: 14px; }
 
